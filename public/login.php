@@ -1,11 +1,4 @@
 <?php
-/**
- * Session-based login page.
- *
- *   GET  -> renders the login form (redirects to the app when already logged in)
- *   POST -> verifies credentials against the usuarios table and starts a session
- */
-
 declare(strict_types=1);
 
 session_start();

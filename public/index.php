@@ -1,11 +1,4 @@
 <?php
-/**
- * Protected entry point for the customer view.
- *
- * Redirects to the login page when there is no active session, otherwise
- * renders the customer page (clientes.html).
- */
-
 declare(strict_types=1);
 
 session_start();

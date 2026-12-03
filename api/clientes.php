@@ -1,14 +1,4 @@
 <?php
-/**
- * REST API for customers.
- *
- *   GET    clientes.php          -> list all customers
- *   GET    clientes.php?id=N     -> get one customer
- *   POST   clientes.php          -> create a customer
- *   PUT    clientes.php?id=N     -> update a customer
- *   DELETE clientes.php?id=N     -> delete a customer
- */
-
 declare(strict_types=1);
 
 require __DIR__ . '/config.php';
@@ -19,12 +9,6 @@ if (!isset($_SESSION['usuario'])) {
     json_response(401, ['ok' => false, 'error' => 'No autenticado. Inicie sesion.']);
 }
 
-/**
- * Validate customer input fields.
- *
- * Returns an empty array when the payload is valid, or a map of
- * field => error message when it is not.
- */
 function validate_cliente(array $body): array
 {
     $errors = [];

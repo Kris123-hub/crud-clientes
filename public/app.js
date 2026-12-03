@@ -83,8 +83,7 @@ function mostrarErroresServidor(error) {
 
 function formatFecha(value) {
     if (!value) return '';
-    // MySQL returns dates as "YYYY-MM-DD HH:MM:SS". The space separator is
-    // not ISO 8601 and browsers like Safari fail to parse it (Invalid Date).
+    // la fecha de MySQL llega como "YYYY-MM-DD HH:MM:SS" y Safari no lo parsea
     const d = new Date(String(value).replace(' ', 'T'));
     if (Number.isNaN(d.getTime())) {
         return value;
