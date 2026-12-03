@@ -199,8 +199,9 @@ async function guardarCliente(evento) {
     const json = await res.json();
 
     if (json.ok) {
+        const eraCreacion = idEnEdicion === null;
         resetForm();
-        mensaje.textContent = idEnEdicion === null ? 'Cliente creado correctamente.' : 'Cliente actualizado.';
+        mensaje.textContent = eraCreacion ? 'Cliente creado correctamente.' : 'Cliente actualizado.';
         mensaje.className = 'mensaje ok';
         await listarClientes();
     } else {
