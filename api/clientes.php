@@ -13,6 +13,12 @@ declare(strict_types=1);
 
 require __DIR__ . '/config.php';
 
+// The API is only reachable with an active session (see public/login.php).
+session_start();
+if (!isset($_SESSION['usuario'])) {
+    json_response(401, ['ok' => false, 'error' => 'No autenticado. Inicie sesion.']);
+}
+
 /**
  * Validate customer input fields.
  *
